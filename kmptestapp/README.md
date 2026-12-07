@@ -83,7 +83,6 @@ kmptestapp
     │   ├── composeResources/drawable - Brand logos and drawer header artwork
     │   └── kotlin/com/sweetmesoft/kmptestapp
     │       ├── App.kt               - Root CustomTheme, Voyager Navigator, and SlideTransition entry composable
-    │       ├── PhotoProfileRequest.kt - Serializable DTO for profile photo payload testing
     │       ├── components           - DefaultPlaceHolder reusable tab placeholder view
     │       ├── screens
     │       │   ├── about            - AboutScreen wrapping AboutContent

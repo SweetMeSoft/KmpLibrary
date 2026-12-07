@@ -11,7 +11,7 @@ This document lists interesting features and functionalities categorized by modu
 - [ ] **Connectivity Observer**: A cross-platform utility to observe internet connection status in real-time, displaying a subtle offline banner.
 
 ### Security & Native Storage
-- [ ] **Biometric Authentication Manager**: A unified API to invoke Face ID / Touch ID (iOS) and BiometricPrompt (Android).
+- [x] **Biometric Authentication Manager**: A unified API to invoke Face ID / Touch ID (iOS) and BiometricPrompt (Android) (`BiometricUtils` in `kmpbase`).
 - [ ] **Secure Storage (Keychain / Keystore)**: A cross-platform utility to store sensitive data (like bearer tokens) securely in Android Keystore and iOS Keychain.
 
 ### UI Polish & Micro-interactions
@@ -25,7 +25,7 @@ This document lists interesting features and functionalities categorized by modu
 
 ### Input Validation & Formatters
 - [ ] **Real-time Currency Formatter**: An as-you-type formatter for text fields that formats input into currency strings (e.g. `$1,250.00`).
-- [ ] **OTP / PIN Input Field**: A standard UI widget composed of multiple separate boxes for verification codes, with automatic focus transfer.
+- [x] **OTP / PIN Input Field**: A standard UI widget composed of multiple separate boxes for verification codes, with automatic focus transfer (`OtpControl` in `kmpcontrols`).
 - [ ] **Credit Card Formatter**: Automatically formats credit card numbers, expiry dates, and CVVs with credit card provider logo detection.
 
 ### Selection Widgets

@@ -82,6 +82,10 @@ extensions.configure<ApplicationExtension> {
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         versionCode = 2
         versionName = libs.versions.sweetmesoft.get()
+        manifestPlaceholders["MAPS_API_KEY"] =
+            (project.findProperty("MAPS_API_KEY") as? String)
+                ?: System.getenv("MAPS_API_KEY")
+                ?: ""
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
