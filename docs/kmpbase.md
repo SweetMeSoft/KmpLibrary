@@ -16,7 +16,7 @@ Add the dependency to your version catalog or build file.
 
 ```toml
 [versions]
-sweetmesoft = "2.0.1"
+sweetmesoft = "2.2.2"
 
 [libraries]
 sweetmesoft-kmpbase = { module = "com.sweetmesoft.kmpbase:kmpbase", version.ref = "sweetmesoft" }

@@ -6,7 +6,7 @@ plugins {
     alias(libs.plugins.jetbrainsCompose)
     alias(libs.plugins.compose.compiler)
     alias(libs.plugins.kotlinSerialization)
-    id("com.vanniktech.maven.publish") version "0.34.0"
+    id("com.vanniktech.maven.publish") version "0.37.0"
 }
 
 kotlin {
@@ -16,7 +16,7 @@ kotlin {
 
     androidTarget {
         compilerOptions {
-            jvmTarget.set(JvmTarget.JVM_11)
+            jvmTarget.set(JvmTarget.JVM_17)
         }
         publishLibraryVariants("release")
     }
@@ -39,7 +39,7 @@ kotlin {
             implementation(libs.kotlin.serialization)
             implementation(libs.ktor.client.core)
             implementation(libs.ktor.client.negotiation)
-            implementation(libs.material.kolor)
+            api(libs.material.kolor)
             implementation(libs.runtime)
             implementation(libs.settings)
             implementation(libs.tabler.icons.kmp)
@@ -68,10 +68,11 @@ kotlin {
 android {
     namespace = "com.sweetmesoft.kmpbase"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
+    compileSdkMinor = libs.versions.android.compileSdkMinor.get().toInt()
     defaultConfig { minSdk = libs.versions.android.minSdk.get().toInt() }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
 }
 

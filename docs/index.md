@@ -51,7 +51,7 @@ Add the version and libraries in your `gradle/libs.versions.toml` file:
 
 ```toml
 [versions]
-sweetmesoft = "2.2.1"
+sweetmesoft = "2.2.2"
 
 [libraries]
 sweetmesoft-kmpbase = { module = "com.sweetmesoft.kmpbase:kmpbase", version.ref = "sweetmesoft" }

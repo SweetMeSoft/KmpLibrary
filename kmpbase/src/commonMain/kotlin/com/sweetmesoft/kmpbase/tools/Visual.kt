@@ -8,3 +8,6 @@ expect fun SetStatusBarColor(color: Color, darkIcons: Boolean)
 
 @Composable
 expect fun SetNavigationBarColor(color: Color, darkIcons: Boolean)
+
+@Composable
+internal expect fun BackHandler(enabled: Boolean, onBack: () -> Unit)

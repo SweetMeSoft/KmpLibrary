@@ -38,6 +38,10 @@ actual fun SetNavigationBarColor(
     UINavigationBar.appearance().barTintColor = color.toUIColor()
 }
 
+@Composable
+internal actual fun BackHandler(enabled: Boolean, onBack: () -> Unit) {
+}
+
 fun Color.toUIColor(): UIColor {
     return UIColor(
         red = this.red.toDouble(),

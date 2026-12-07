@@ -160,9 +160,9 @@ actual fun MapComponent(
                     LatLng(marker.coordinates.latitude, marker.coordinates.longitude)
                 if (marker.markerMap.isVisible) {
                     Marker(
-                        state = MarkerState(
-                            position = markerCoordinate
-                        ),
+                        state = remember(markerCoordinate) {
+                            MarkerState(position = markerCoordinate)
+                        },
                         title = marker.markerMap.title,
                         snippet = marker.markerMap.snippet,
                         icon = getOrCreateMarkerIcon(

@@ -16,11 +16,11 @@ This guide walks you through integrating and using the SweetMeSoft KMP Library i
 > **Compatibility Warning**
 > Ensure your KMP project aligns with the library's target environment versions before adding the dependencies.
 
-- **Kotlin Version**: `2.4.10`
-- **Compose Multiplatform**: `1.11.1`
-- **Android Gradle Plugin (AGP)**: `9.3.0`
-- **Android Target SDK**: `37` (Compile SDK: `37`, Min SDK: `24`)
-- **iOS Target**: iOS `12.0` or higher
+- **Kotlin Version**: `2.5.0`
+- **Compose Multiplatform**: `1.13.0`
+- **Android Gradle Plugin (AGP)**: `9.5.3`
+- **Android Target SDK**: `37` (Compile SDK: `37.2`, Min SDK: `24`)
+- **iOS Target**: iOS `15.3` or higher
 
 ---
 
@@ -32,10 +32,10 @@ Open your `libs.versions.toml` file and add the SweetMeSoft library declarations
 
 ```toml
 [versions]
-sweetmesoft = "2.2.1"
-androidx-lifecycle = "2.11.0"
-compose-multiplatform = "1.9.0"
-compose-plugin = "1.11.1"
+sweetmesoft = "2.2.2"
+androidx-lifecycle = "2.11.1"
+compose-multiplatform = "1.13.0"
+compose-plugin = "1.13.0"
 
 [libraries]
 sweetmesoft-kmpbase = { module = "com.sweetmesoft.kmpbase:kmpbase", version.ref = "sweetmesoft" }

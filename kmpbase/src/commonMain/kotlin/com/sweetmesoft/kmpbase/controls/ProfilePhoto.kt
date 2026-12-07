@@ -14,10 +14,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -29,16 +29,15 @@ import androidx.compose.ui.unit.dp
 import com.sweetmesoft.kmpbase.controls.alerts.BaseDialog
 import com.sweetmesoft.kmpbase.tools.createHttpClient
 import com.sweetmesoft.kmpbase.tools.toImageBitmap
-import androidx.compose.runtime.LaunchedEffect
-import io.github.ismoy.imagepickerkmp.features.imagepicker.ui.rememberImagePickerKMP
-import io.github.ismoy.imagepickerkmp.features.imagepicker.config.ImagePickerKMPConfig
-import io.github.ismoy.imagepickerkmp.features.imagepicker.model.ImagePickerResult
-import io.github.ismoy.imagepickerkmp.domain.config.CropConfig
-import io.github.ismoy.imagepickerkmp.domain.config.CameraCaptureConfig
-import io.github.ismoy.imagepickerkmp.domain.config.GalleryConfig
-import io.github.ismoy.imagepickerkmp.domain.config.PermissionAndConfirmationConfig
-import io.github.ismoy.imagepickerkmp.domain.models.MimeType
-import io.github.ismoy.imagepickerkmp.domain.extensions.loadBytes
+import io.github.ismoy.imagepickerkmp.config.CameraCaptureConfig
+import io.github.ismoy.imagepickerkmp.config.CropConfig
+import io.github.ismoy.imagepickerkmp.config.GalleryConfig
+import io.github.ismoy.imagepickerkmp.config.PermissionAndConfirmationConfig
+import io.github.ismoy.imagepickerkmp.extensions.loadBytes
+import io.github.ismoy.imagepickerkmp.picker.ImagePickerKMPConfig
+import io.github.ismoy.imagepickerkmp.picker.ImagePickerResult
+import io.github.ismoy.imagepickerkmp.picker.MimeType
+import io.github.ismoy.imagepickerkmp.picker.rememberImagePickerKMP
 import io.kamel.core.config.KamelConfig
 import io.kamel.core.config.httpUrlFetcher
 import io.kamel.core.config.takeFrom
@@ -52,7 +51,6 @@ import kmplibrary.kmpbase.generated.resources.Res
 import kmplibrary.kmpbase.generated.resources.SelectSource
 import kmplibrary.kmpbase.generated.resources.SelectSourceDescription
 import kmplibrary.kmpbase.generated.resources.default_profile
-import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -70,17 +68,13 @@ fun ProfilePhoto(
 ) {
     val picker = rememberImagePickerKMP(
         config = ImagePickerKMPConfig(
-            cropConfig = CropConfig(enabled = true),
-            cameraCaptureConfig = CameraCaptureConfig(
+            cropConfig = CropConfig(enabled = true), cameraCaptureConfig = CameraCaptureConfig(
                 includeExif = false,
                 permissionAndConfirmationConfig = PermissionAndConfirmationConfig(
                     cancelButtonTextIOS = "Dismiss"
                 )
-            ),
-            galleryConfig = GalleryConfig(
-                allowMultiple = false,
-                selectionLimit = 1,
-                mimeTypes = listOf(MimeType.IMAGE_ALL)
+            ), galleryConfig = GalleryConfig(
+                allowMultiple = false, selectionLimit = 1, mimeTypes = listOf(MimeType.IMAGE_ALL)
             )
         )
     )

@@ -28,7 +28,7 @@ If you are using a version catalog (e.g., `libs.versions.toml`), add the followi
 
 ```toml
 [versions]
-sweetmesoft = "2.0.1"
+sweetmesoft = "2.2.2"
 
 [libraries]
 sweetmesoft-kmpcontrols = { module = "com.sweetmesoft.kmpcontrols:kmpcontrols", version.ref = "sweetmesoft" }
