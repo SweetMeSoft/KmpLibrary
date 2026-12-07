@@ -1,3 +1,4 @@
+import org.gradle.api.provider.Property
 import java.util.Properties
 
 plugins {
@@ -32,6 +33,20 @@ subprojects {
             localProperties.getProperty(key)?.takeIf { it.isNotBlank() }?.let { value ->
                 project.extensions.extraProperties.set(key, value)
             }
+        }
+    }
+}
+
+@Suppress("UNCHECKED_CAST")
+gradle.sharedServices.registrations.configureEach {
+    if (name == "maven-central-build-service") {
+        localProperties.getProperty("mavenCentralUsername")?.takeIf { it.isNotBlank() }?.let { value ->
+            val prop = parameters.javaClass.getMethod("getRepositoryUsername").invoke(parameters) as Property<String>
+            prop.set(providers.gradleProperty("mavenCentralUsername").orElse(value))
+        }
+        localProperties.getProperty("mavenCentralPassword")?.takeIf { it.isNotBlank() }?.let { value ->
+            val prop = parameters.javaClass.getMethod("getRepositoryPassword").invoke(parameters) as Property<String>
+            prop.set(providers.gradleProperty("mavenCentralPassword").orElse(value))
         }
     }
 }
