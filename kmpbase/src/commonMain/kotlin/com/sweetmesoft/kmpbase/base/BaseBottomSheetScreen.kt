@@ -27,6 +27,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.sweetmesoft.kmpbase.controls.LoadingView
 import com.sweetmesoft.kmpbase.controls.alerts.AlertConfirm
@@ -54,13 +55,26 @@ fun BaseBottomSheetScreen(
     navigationColor: Color = MaterialTheme.colorScheme.background,
     navigationIconsLight: Boolean = !isSystemInDarkTheme(),
     iconActions: List<IconAction> = listOf(),
+    roundedCorners: Boolean = false,
+    cornerRadius: Dp = 32.dp,
+    header: (@Composable () -> Unit)? = null,
     content: @Composable () -> Unit
 ) {
     SetStatusBarColor(toolbarColor, toolbarIconsLight)
     SetNavigationBarColor(navigationColor, navigationIconsLight)
 
     ScreenContent(
-        modifier, title, showTop, fabAction, fabIcon, toolbarColor, toolbarIconsLight, iconActions
+        modifier,
+        title,
+        showTop,
+        fabAction,
+        fabIcon,
+        toolbarColor,
+        toolbarIconsLight,
+        iconActions,
+        roundedCorners,
+        cornerRadius,
+        header
     ) {
         content()
     }
@@ -77,6 +91,9 @@ private fun ScreenContent(
     toolbarColor: Color,
     toolbarIconsLight: Boolean,
     iconActions: List<IconAction> = listOf(),
+    roundedCorners: Boolean = false,
+    cornerRadius: Dp = 32.dp,
+    header: (@Composable () -> Unit)? = null,
     content: @Composable () -> Unit
 ) {
     Scaffold(
@@ -152,7 +169,14 @@ private fun ScreenContent(
                 }
             }
         }) {
-        Box(modifier = Modifier.padding(it)) {
+        BaseScreenContainer(
+            modifier = Modifier.padding(it),
+            toolbarColor = toolbarColor,
+            onToolbarColor = MaterialTheme.colorScheme.onPrimary,
+            roundedCorners = roundedCorners,
+            cornerRadius = cornerRadius,
+            header = header
+        ) {
             content()
         }
 

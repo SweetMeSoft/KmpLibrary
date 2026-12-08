@@ -20,11 +20,11 @@
 
 ## Project Summary
 
-`kmptestapp` (`com.sweetmesoft.kmptestapp`) is the multiplatform showcase and verification application for the SweetMeSoft KMP Library workspace. Targeting Android and iOS (via the companion `iosApp` Xcode project), it integrates `kmpbase`, `kmpcontrols`, and `kmpmaps` into an interactive catalog of 12 screens demonstrating navigation scaffolds, Material Design 3 color palettes and components, modal dialogs, temporal and calculator pickers, authentication and OTP controls, biometric prompts, REST HTTP networking, and native map overlays.
+`kmptestapp` (`com.sweetmesoft.kmptestapp`) is the multiplatform showcase and verification application for the SweetMeSoft KMP Library workspace. Targeting Android and iOS (via the companion `iosApp` Xcode project), it integrates `kmpbase`, `kmpcontrols`, and `kmpmaps` into an interactive catalog of 13 feature modules demonstrating screen layouts (standard, rounded corners, and toolbar headers), navigation scaffolds, Material Design 3 color palettes and components, modal dialogs, temporal and calculator pickers, authentication and OTP controls, biometric prompts, REST HTTP networking, and native map overlays.
 
 ## Functionalities
 
-- Splash and Main Catalog Navigation (`SplashScreen`, `MainScreen`): Boots through `SplashContent` into a two-column `LocalGridList` menu routing to 10 interactive feature demonstrations and an `AboutScreen` toolbar action.
+- Splash and Main Catalog Navigation (`SplashScreen`, `MainScreen`): Boots through `SplashContent` into a two-column `LocalGridList` menu routing to 11 interactive feature demonstrations and an `AboutScreen` toolbar action.
 - Pickers and Media Capture (`PickersScreen`): Exercises `ProfilePhoto` with camera/gallery selection and cache invalidation, `DatePicker`, `TimePicker`, `DateTimePicker`, `AutoCompleteTextField`, standalone `CalendarDialog` and `ClockDialog` modals, and `CalculatorPopup`.
 - Global Alerts and Progress Modals (`DialogsScreen`): Demonstrates `PopupHandler` capabilities including `displayAlert`, `displayConfirm`, `displayPrompt`, `displayList`, full-screen `showLoading`/`hideLoading` overlays, and cancellable determinate progress dialogs (`displayProgress`, `updateProgress`, `hideProgress`).
 - Material Design 3 Color Roles (`ColorsScreen`): Displays all 45 generated Material Design 3 `ColorScheme` roles (including surface containers and fixed tonal variants) produced by `CustomTheme` along with their `#AARRGGBB` hexadecimal values.
@@ -32,7 +32,8 @@
 - Native Map Overlays (`MapScreen`): Renders `MapComponent` with multiple colored `GeoPosition` / `MarkerMap` pins, `CircleMap` radius overlays, a multi-point `RouteMap` polyline, info window alert callbacks, tap-to-add dynamic markers, and long-press marker reset.
 - HTTP Networking Sandbox (`NetworkScreen`): Executes live `GET`, `POST` (JSON and form-url-encoded), `PUT`, `PATCH`, and `DELETE` requests through `NetworkUtils` against `jsonplaceholder.typicode.com` and streams formatted responses into a scrollable log console.
 - Specialized Input Controls and Biometrics (`ControlsScreen`): Exercises `SearchControl`, `PasswordControl`, 6-digit `OtpControl`, hardware biometric verification (`BiometricUtils.isBiometricAvailable` and `authenticateBiometric`), `ClickableOutlinedTextField`, `MoreControl` overflow menus, and `TermsAndConditions` policy links.
-- Navigation Scaffolds (`BottomBarScreen`, `DrawerScreen`, `AboutScreen`): Demonstrates `BaseBottomBarScreen` tab switching (`HomeTab`, `FavoritesTab`, `SettingsTab`), `BaseDrawerScreen` with custom header branding, nested expandable `BaseTab.subTabs` groups, and logout actions, plus `AboutContent` store metadata.
+- Screen Layouts Showcase (`LayoutsScreen`): Provides live toggles for `roundedCorners`, `header`, and `cornerRadius` (`16.dp`, `24.dp`, `32.dp`) plus three standalone screens (`StandardLayoutExampleScreen`, `RoundedLayoutExampleScreen`, and `RoundedWithHeaderExampleScreen`) demonstrating standard, rounded, and rounded-with-header `BaseScreen` layouts.
+- Navigation Scaffolds (`BottomBarScreen`, `DrawerScreen`, `AboutScreen`): Demonstrates `BaseBottomBarScreen` tab switching (`HomeTab` standard, `FavoritesTab` rounded corners, `SettingsTab` rounded corners with header), `BaseDrawerScreen` with custom header branding, nested expandable `BaseTab.subTabs` groups, and logout actions, plus `AboutContent` store metadata.
 
 ## Libraries and Dependencies
 
@@ -53,7 +54,7 @@
 
 ## Core Implementation
 
-`kmptestapp` houses all 12 screens, ViewModels, navigation tabs, and drawable assets inside `commonMain`. `App.kt` wraps the root Voyager `Navigator(SplashScreen())` with `SlideTransition` inside `CustomTheme` (configured with brand seed colors and `CustomShapes.HardSquircle`) and binds `BaseViewModel.navigator`. On Android, `MainActivity` subclasses `FragmentActivity`, invokes `initSweetMeSoft(this@MainActivity)`, and mounts `App()` into an Android application package targeting JVM 17 bytecode. On iOS, Gradle compiles a static framework (`baseName = "KmpTestApp"`, `isStatic = true`) for `iosArm64` and `iosSimulatorArm64`, which `MainViewController.kt` exposes via `ComposeUIViewController` to the `iosApp` SwiftUI host project via `:kmptestapp:embedAndSignAppleFrameworkForXcode`.
+`kmptestapp` houses all 13 feature modules, ViewModels, navigation tabs, and drawable assets inside `commonMain`. `App.kt` wraps the root Voyager `Navigator(SplashScreen())` with `SlideTransition` inside `CustomTheme` (configured with brand seed colors and `CustomShapes.HardSquircle`) and binds `BaseViewModel.navigator`. On Android, `MainActivity` subclasses `FragmentActivity`, invokes `initSweetMeSoft(this@MainActivity)`, and mounts `App()` into an Android application package targeting JVM 17 bytecode. On iOS, Gradle compiles a static framework (`baseName = "KmpTestApp"`, `isStatic = true`) for `iosArm64` and `iosSimulatorArm64`, which `MainViewController.kt` exposes via `ComposeUIViewController` to the `iosApp` SwiftUI host project via `:kmptestapp:embedAndSignAppleFrameworkForXcode`.
 
 ## Versions
 
@@ -91,13 +92,14 @@ kmptestapp
     │       │   ├── controls         - ControlsScreen and ControlsViewModel for inputs, OTP, and biometrics
     │       │   ├── dialogs          - DialogsScreen and DialogsViewModel for PopupHandler modals and progress
     │       │   ├── drawer           - DrawerScreen demonstrating BaseDrawerScreen and nested GroupTab subTabs
+    │       │   ├── layouts          - LayoutsScreen and standalone examples for roundedCorners, cornerRadius, and header
     │       │   ├── main             - MainScreen and MainViewModel feature catalog grid
     │       │   ├── map              - MapScreen and MapViewModel exercising MapComponent overlays
     │       │   ├── material         - MaterialScreen and MaterialViewModel Material Design 3 widget catalog
     │       │   ├── network          - NetworkScreen and NetworkViewModel live REST HTTP console
     │       │   ├── pickers          - PickersScreen and PickersViewModel for date/time/calculator/photo pickers
     │       │   └── splash           - SplashScreen wrapping SplashContent
-    │       └── tabs                 - HomeTab, FavoritesTab, and SettingsTab BaseTab implementations
+    │       └── tabs                 - HomeTab (standard), FavoritesTab (rounded corners), and SettingsTab (rounded + header) BaseTab implementations
     └── iosMain/kotlin/com/sweetmesoft/kmptestapp
         └── MainViewController.kt    - iOS ComposeUIViewController factory consumed by iosApp
 ```

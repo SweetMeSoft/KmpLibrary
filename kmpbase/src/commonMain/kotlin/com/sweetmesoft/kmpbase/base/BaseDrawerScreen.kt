@@ -151,6 +151,9 @@ fun ScreenContent(
         navigationDarkIcons = tab.baseOptions.navigationDarkIcons,
         navigationColor = tab.baseOptions.navigationColor,
         iconActions = tab.baseOptions.iconActions,
+        roundedCorners = tab.baseOptions.roundedCorners,
+        cornerRadius = tab.baseOptions.cornerRadius,
+        header = tab.baseOptions.header,
         vm = vm
     ) {
         tab.Content()
@@ -333,6 +336,9 @@ private fun TabContent(
     navigationDarkIcons: Boolean,
     navigationColor: Color,
     iconActions: List<IconAction>,
+    roundedCorners: Boolean,
+    cornerRadius: Dp,
+    header: (@Composable () -> Unit)?,
     vm: BaseViewModel,
     content: @Composable (PaddingValues) -> Unit
 ) {
@@ -366,7 +372,14 @@ private fun TabContent(
             }
         }
     }) {
-        Box(modifier = Modifier.padding(it)) {
+        BaseScreenContainer(
+            modifier = Modifier.padding(it),
+            toolbarColor = toolbarColor,
+            onToolbarColor = onToolbarColor,
+            roundedCorners = roundedCorners,
+            cornerRadius = cornerRadius,
+            header = header
+        ) {
             content(it)
         }
     }

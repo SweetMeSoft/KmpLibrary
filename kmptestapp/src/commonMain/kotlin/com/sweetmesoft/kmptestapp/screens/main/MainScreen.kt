@@ -34,6 +34,7 @@ import com.sweetmesoft.kmptestapp.screens.colors.ColorsScreen
 import com.sweetmesoft.kmptestapp.screens.controls.ControlsScreen
 import com.sweetmesoft.kmptestapp.screens.dialogs.DialogsScreen
 import com.sweetmesoft.kmptestapp.screens.drawer.DrawerScreen
+import com.sweetmesoft.kmptestapp.screens.layouts.LayoutsScreen
 import com.sweetmesoft.kmptestapp.screens.map.MapScreen
 import com.sweetmesoft.kmptestapp.screens.material.MaterialScreen
 import com.sweetmesoft.kmptestapp.screens.network.NetworkScreen
@@ -44,6 +45,7 @@ import dev.seyfarth.tablericons.outlined.Calendar
 import dev.seyfarth.tablericons.outlined.Container
 import dev.seyfarth.tablericons.outlined.InfoCircle
 import dev.seyfarth.tablericons.outlined.LayoutBottombar
+import dev.seyfarth.tablericons.outlined.LayoutCards
 import dev.seyfarth.tablericons.outlined.LayoutSidebar
 import dev.seyfarth.tablericons.outlined.Map
 import dev.seyfarth.tablericons.outlined.Message
@@ -107,6 +109,11 @@ class MainScreen : Screen {
                     TablerIcons.Outlined.LayoutSidebar,
                     Color(0xFF673AB7)
                 ) { navigator.push(DrawerScreen()) }, MainMenuItem(
+                    "Screen Layouts",
+                    "Rounded corners & header modes",
+                    TablerIcons.Outlined.LayoutCards,
+                    Color(0xFF3F51B5)
+                ) { navigator.push(LayoutsScreen()) }, MainMenuItem(
                     "About",
                     "Learn more about this app",
                     TablerIcons.Outlined.InfoCircle,
