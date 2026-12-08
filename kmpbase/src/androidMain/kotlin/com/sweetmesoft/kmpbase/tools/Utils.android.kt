@@ -11,9 +11,12 @@ actual fun getCurrentLanguage(): String {
 }
 
 actual fun openUrl(url: String) {
-    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
-    val context = BaseAndroid.getContext()
-    context.startActivity(intent)
+    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {
+        if (BaseAndroid.getCurrentActivity() == null) {
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+    }
+    BaseAndroid.getContext().startActivity(intent)
 }
 
 actual fun ByteArray.toBase64(): String {

@@ -1,5 +1,6 @@
 package com.sweetmesoft.kmpbase.controls.commonList
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.Arrangement
@@ -17,7 +18,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
-import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -31,6 +31,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.sweetmesoft.kmpbase.controls.alerts.PopupHandler
+import com.sweetmesoft.kmpbase.tools.NetworkException
 import com.sweetmesoft.kmpbase.tools.NetworkUtils.get
 import com.sweetmesoft.kmpbase.tools.emptyFunction
 import dev.seyfarth.tablericons.TablerIcons
@@ -53,48 +55,74 @@ inline fun <reified T : Any> RemoteGridList(
     spaceBetween: Dp = 16.dp,
     crossinline itemContent: (@Composable (Int, T) -> Unit),
     crossinline refreshedList: ((List<T>) -> Unit) = {},
-    noinline addClick: (() -> Unit) = emptyFunction
+    noinline addClick: (() -> Unit) = emptyFunction,
+    noinline onError: ((Throwable) -> Unit)? = null
 ) {
-    var isLoading by remember { mutableStateOf(true) }
-    var isRefreshing by remember { mutableStateOf(refresh) }
+    var isLoading by remember { mutableStateOf(url.isNotBlank()) }
+    var isRefreshing by remember { mutableStateOf(false) }
+    var hasLoadedOnce by remember(url, bearer) { mutableStateOf(false) }
+    var fetchedItems by remember(url, bearer) { mutableStateOf<List<T>?>(null) }
     val scope = rememberCoroutineScope()
-    rememberPullToRefreshState()
+
+    val reportError: suspend (Throwable) -> Unit = { error ->
+        if (onError != null) {
+            onError(error)
+        } else if (error !is NetworkException) {
+            PopupHandler.displayAlert(
+                title = "Network Error",
+                message = error.message ?: "Failed to load grid data from $url."
+            )
+        }
+    }
+
     val refreshAction: () -> Unit = {
-        scope.launch {
-            isRefreshing = true
-            get<List<T>>(url, false, bearer).onSuccess {
-                refreshedList(it.obj)
-            }.onFailure {}.also {
+        if (url.isNotBlank()) {
+            scope.launch {
+                isRefreshing = true
+                get<List<T>>(url = url, showLoading = false, bearer = bearer)
+                    .onSuccess { response ->
+                        fetchedItems = response.obj
+                        refreshedList(response.obj)
+                    }
+                    .onFailure { error ->
+                        reportError(error)
+                    }
                 isRefreshing = false
             }
         }
     }
 
-    LaunchedEffect(Unit) {
-        isLoading = true
-        get<List<T>>(url, false, bearer).onSuccess {
-            refreshedList(it.obj)
+    LaunchedEffect(url, bearer, refresh) {
+        if (url.isBlank()) {
+            isLoading = false
+            return@LaunchedEffect
+        }
+        if (!hasLoadedOnce || refresh) {
+            hasLoadedOnce = true
+            isLoading = true
+            get<List<T>>(url = url, showLoading = false, bearer = bearer)
+                .onSuccess { response ->
+                    fetchedItems = response.obj
+                    refreshedList(response.obj)
+                }
+                .onFailure { error ->
+                    reportError(error)
+                }
             isLoading = false
         }
     }
 
-    LaunchedEffect(refresh) {
-        if (refresh) {
-            isLoading = true
-            get<List<T>>(url, false, bearer).onSuccess {
-                refreshedList(it.obj)
-                isLoading = false
-            }
-        }
-    }
+    val displayedItems = if (list.isNotEmpty()) list else (fetchedItems ?: emptyList())
 
     Column(modifier = modifier.fillMaxSize()) {
         if (isLoading) {
-            androidx.compose.animation.AnimatedVisibility(
-                visible = isLoading, enter = fadeIn(), exit = fadeOut()
+            AnimatedVisibility(
+                visible = isLoading,
+                enter = fadeIn(),
+                exit = fadeOut()
             ) {
                 Column(
-                    modifier.fillMaxSize(),
+                    Modifier.fillMaxSize(),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center
                 ) {
@@ -126,7 +154,9 @@ inline fun <reified T : Any> RemoteGridList(
                 }
 
                 HorizontalDivider(
-                    color = Color.Gray, thickness = 1.dp, modifier = Modifier.padding(bottom = 8.dp)
+                    color = Color.Gray,
+                    thickness = 1.dp,
+                    modifier = Modifier.padding(bottom = 8.dp)
                 )
             }
 
@@ -135,7 +165,7 @@ inline fun <reified T : Any> RemoteGridList(
                 onRefresh = refreshAction,
                 modifier = Modifier.fillMaxSize()
             ) {
-                GridBase(modifier, list, columns, spaceBetween, itemContent)
+                GridBase(Modifier.fillMaxSize(), displayedItems, columns, spaceBetween, itemContent)
             }
         }
     }

@@ -27,7 +27,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.sweetmesoft.kmpbase.controls.alerts.BaseDialog
-import com.sweetmesoft.kmpbase.tools.createHttpClient
+import com.sweetmesoft.kmpbase.tools.NetworkUtils
 import com.sweetmesoft.kmpbase.tools.toImageBitmap
 import io.github.ismoy.imagepickerkmp.config.CameraCaptureConfig
 import io.github.ismoy.imagepickerkmp.config.CropConfig
@@ -93,12 +93,14 @@ fun ProfilePhoto(
         }
     }
 
-    val customKamelConfig = KamelConfig {
-        takeFrom(KamelConfig.Default)
-        if (invalidateCache) {
-            imageBitmapCacheSize = 1
+    val customKamelConfig = remember(invalidateCache) {
+        KamelConfig {
+            takeFrom(KamelConfig.Default)
+            if (invalidateCache) {
+                imageBitmapCacheSize = 1
+            }
+            httpUrlFetcher(NetworkUtils.sharedHttpClient)
         }
-        httpUrlFetcher(createHttpClient())
     }
 
     CompositionLocalProvider(LocalKamelConfig provides customKamelConfig) {

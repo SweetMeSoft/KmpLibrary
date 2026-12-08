@@ -1,6 +1,7 @@
 package com.sweetmesoft.kmpbase.base
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -14,6 +15,7 @@ import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
@@ -56,13 +58,25 @@ fun BaseBottomBarScreen(
     navigationBarColor: Color = MaterialTheme.colorScheme.surfaceContainer,
     tabs: List<BaseTab>
 ) {
+    if (tabs.isEmpty()) {
+        return
+    }
+
+    val initialIndex = currentTab.value.coerceIn(tabs.indices)
+    if (currentTab.value != initialIndex) {
+        currentTab.value = initialIndex
+    }
+
     SetNavigationBarColor(navigationBarColor, true)
-    TabNavigator(tabs.first(), tabDisposable = {
-        TabDisposable(
-            it,
-            tabs,
-        )
-    }) {
+    TabNavigator(
+        tabs[initialIndex],
+        tabDisposable = {
+            TabDisposable(
+                it,
+                tabs,
+            )
+        }
+    ) {
         ScreenContent(
             modifier, navigationBarItemColors, navigationBarColor, tabs
         )
@@ -77,14 +91,25 @@ private fun ScreenContent(
     navigationBarColor: Color,
     tabs: List<BaseTab>
 ) {
-    val tab = tabs[currentTab.value]
+    val tabNavigator = LocalTabNavigator.current
+    val safeIndex = currentTab.value.coerceIn(tabs.indices)
+    val tab = tabs[safeIndex]
+
+    LaunchedEffect(safeIndex, tabs) {
+        if (currentTab.value != safeIndex) {
+            currentTab.value = safeIndex
+        }
+        if (tabNavigator.current != tab) {
+            tabNavigator.current = tab
+        }
+    }
 
     SetStatusBarColor(tab.baseOptions.toolbarColor, tab.baseOptions.statusDarkIcons)
     SetNavigationBarColor(tab.baseOptions.navigationColor, tab.baseOptions.navigationDarkIcons)
     Scaffold(
         modifier = modifier.fillMaxSize(),
         topBar = {
-            if (tab.baseOptions.showTop || (tab.baseOptions.title.isNotEmpty() && tab.baseOptions.showTop)) {
+            if (tab.baseOptions.showTop) {
                 CustomToolbar(
                     tab.baseOptions.title,
                     tab.baseOptions.iconActions,
@@ -97,21 +122,25 @@ private fun ScreenContent(
             NavigationBar(
                 containerColor = navigationBarColor
             ) {
-                val tabNavigator = LocalTabNavigator.current
-                tabs.forEachIndexed { index, it ->
+                tabs.forEachIndexed { index, item ->
                     NavigationBarItem(
-                        selected = currentTab.value == index,
-                        label = { Text(it.options.title) },
+                        selected = safeIndex == index,
+                        label = { Text(item.options.title) },
                         icon = {
-                            Icon(
-                                it.options.icon!!,
-                                contentDescription = null,
-                                modifier = Modifier.size(24.dp)
-                            )
+                            val iconPainter = item.options.icon
+                            if (iconPainter != null) {
+                                Icon(
+                                    painter = iconPainter,
+                                    contentDescription = item.options.title,
+                                    modifier = Modifier.size(24.dp)
+                                )
+                            } else {
+                                Spacer(modifier = Modifier.size(24.dp))
+                            }
                         },
                         onClick = {
                             currentTab.value = index
-                            tabNavigator.current = it
+                            tabNavigator.current = item
                         },
                         colors = navigationBarItemColors
                     )

@@ -120,7 +120,13 @@ private fun ScreenContent(
                 }, navigationIcon = {
                     IconButton(
                         modifier = Modifier.padding(start = 8.dp),
-                        onClick = { BaseViewModel.bottomSheetNavigator.hide() }) {
+                        onClick = {
+                            if (BaseViewModel.isBottomSheetNavigatorInitialized) {
+                                BaseViewModel.bottomSheetNavigator.hide()
+                            } else if (BaseViewModel.isNavigatorInitialized && BaseViewModel.navigator.canPop) {
+                                BaseViewModel.navigator.pop()
+                            }
+                        }) {
                         Icon(
                             imageVector = TablerIcons.Outlined.X, contentDescription = "Close"
                         )
