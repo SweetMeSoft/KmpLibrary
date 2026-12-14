@@ -34,7 +34,11 @@ fun CustomToolbar(
     onToolbarColor: Color = MaterialTheme.colorScheme.onSurface,
     showNavigation: Boolean = false,
     navigationIcon: ImageVector = TablerIcons.Outlined.ArrowBack,
-    onNavigationClick: () -> Unit = { BaseViewModel.navigator.pop() }
+    onNavigationClick: () -> Unit = {
+        if (BaseViewModel.isNavigatorInitialized && BaseViewModel.navigator.canPop) {
+            BaseViewModel.navigator.pop()
+        }
+    }
 ) {
     val visibleActions =
         remember(iconActions) { iconActions.filter { !it.showStacked && it.showIcon } }
@@ -77,7 +81,8 @@ fun CustomToolbar(
             }
         }
     }, navigationIcon = {
-        if (BaseViewModel.navigator.canPop || showNavigation) {
+        val canPop = BaseViewModel.isNavigatorInitialized && BaseViewModel.navigator.canPop
+        if (canPop || showNavigation) {
             IconButton(
                 modifier = Modifier.padding(start = 8.dp), onClick = { onNavigationClick() }) {
                 Icon(

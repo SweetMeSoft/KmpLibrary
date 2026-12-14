@@ -31,6 +31,8 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.toSize
+import com.sweetmesoft.kmpbase.controls.alerts.PopupHandler
+import com.sweetmesoft.kmpbase.tools.NetworkException
 import com.sweetmesoft.kmpbase.tools.NetworkUtils.get
 
 @Composable
@@ -43,30 +45,50 @@ inline fun <reified T : Any> RemoteDropDown(
     enabled: Boolean = true,
     color: Color = MaterialTheme.colorScheme.primary,
     crossinline selectValue: (T) -> Unit,
-    crossinline itemContent: (@Composable (T) -> Unit)
+    crossinline itemContent: (@Composable (T) -> Unit),
+    noinline onError: ((Throwable) -> Unit)? = null
 ) {
     var expanded by remember { mutableStateOf(false) }
     var list by remember { mutableStateOf<List<T>>(emptyList()) }
     var textFieldSize by remember { mutableStateOf(Size(0f, 0f)) }
+
     LaunchedEffect(url, bearer) {
-        val result = get<List<T>>(url, false, bearer)
-        result.onSuccess {
-            list = it.obj
+        if (url.isBlank()) {
+            list = emptyList()
+            return@LaunchedEffect
         }
+        get<List<T>>(url = url, showLoading = false, bearer = bearer)
+            .onSuccess { response ->
+                list = response.obj
+            }
+            .onFailure { error ->
+                if (onError != null) {
+                    onError(error)
+                } else if (error !is NetworkException) {
+                    PopupHandler.displayAlert(
+                        title = "Network Error",
+                        message = error.message ?: "Failed to load options from $url."
+                    )
+                }
+            }
     }
 
     ExposedDropdownMenuBox(
-        modifier = modifier, expanded = expanded, onExpandedChange = {
+        modifier = modifier,
+        expanded = expanded,
+        onExpandedChange = {
             if (enabled) {
-                expanded = true
+                expanded = !expanded
             }
-        }) {
+        }
+    ) {
         OutlinedTextField(
-            modifier = modifier.menuAnchor(
-            ExposedDropdownMenuAnchorType.PrimaryEditable, enabled
-        ).onSizeChanged {
-            textFieldSize = it.toSize()
-        },
+            modifier = Modifier
+                .fillMaxWidth()
+                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable, enabled)
+                .onSizeChanged {
+                    textFieldSize = it.toSize()
+                },
             value = value,
             onValueChange = { },
             readOnly = true,
@@ -74,7 +96,9 @@ inline fun <reified T : Any> RemoteDropDown(
             enabled = enabled,
             label = {
                 Text(
-                    text = title, maxLines = 1, overflow = TextOverflow.Ellipsis
+                    text = title,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
             },
             trailingIcon = {
@@ -97,7 +121,8 @@ inline fun <reified T : Any> RemoteDropDown(
         ExposedDropdownMenu(
             modifier = Modifier.fillMaxWidth().height(250.dp),
             expanded = expanded,
-            onDismissRequest = { expanded = false }) {
+            onDismissRequest = { expanded = false }
+        ) {
             Box(
                 modifier = Modifier.fillMaxWidth().height(250.dp)
             ) {
@@ -105,12 +130,16 @@ inline fun <reified T : Any> RemoteDropDown(
                     modifier = Modifier.width(widthInDp).height(250.dp)
                 ) {
                     items(list) { item ->
-                        DropdownMenuItem(modifier = Modifier.fillMaxWidth(), onClick = {
-                            selectValue(item)
-                            expanded = false
-                        }, text = {
-                            itemContent(item)
-                        })
+                        DropdownMenuItem(
+                            modifier = Modifier.fillMaxWidth(),
+                            onClick = {
+                                selectValue(item)
+                                expanded = false
+                            },
+                            text = {
+                                itemContent(item)
+                            }
+                        )
                     }
                 }
             }

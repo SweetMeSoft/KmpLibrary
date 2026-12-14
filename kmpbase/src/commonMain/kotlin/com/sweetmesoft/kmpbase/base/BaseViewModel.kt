@@ -9,11 +9,15 @@ import androidx.lifecycle.ViewModel
 import cafe.adriel.voyager.navigator.Navigator
 import cafe.adriel.voyager.navigator.bottomSheet.BottomSheetNavigator
 import com.russhwolf.settings.Settings
+import com.sweetmesoft.kmpbase.controls.alerts.PopupHandler
 import dev.icerock.moko.permissions.DeniedAlwaysException
+import dev.icerock.moko.permissions.DeniedException
 import dev.icerock.moko.permissions.Permission
 import dev.icerock.moko.permissions.PermissionState
 import dev.icerock.moko.permissions.PermissionsController
+import dev.icerock.moko.permissions.RequestCanceledException
 import dev.icerock.moko.permissions.compose.PermissionsControllerFactory
+import kotlin.coroutines.cancellation.CancellationException
 
 open class BaseViewModel : ViewModel() {
     var baseState by mutableStateOf(BaseState())
@@ -28,25 +32,53 @@ open class BaseViewModel : ViewModel() {
         lateinit var bottomSheetNavigator: BottomSheetNavigator
         lateinit var controller: PermissionsController
         lateinit var factory: PermissionsControllerFactory
+
+        val isNavigatorInitialized: Boolean
+            get() = ::navigator.isInitialized
+
+        val isBottomSheetNavigatorInitialized: Boolean
+            get() = ::bottomSheetNavigator.isInitialized
+
+        val isPermissionsControllerInitialized: Boolean
+            get() = ::controller.isInitialized
+
+        val isPermissionsFactoryInitialized: Boolean
+            get() = ::factory.isInitialized
     }
 
     val settings = Settings()
 
     protected suspend fun requestPermission(permission: Permission): Boolean {
-        var permissionState by mutableStateOf(PermissionState.Granted)
-        if (!controller.isPermissionGranted(permission)) {
-            try {
-                controller.providePermission(permission)
-            } catch (e: DeniedAlwaysException) {
-                controller.openAppSettings()
-            } catch (e: Exception) {
-                println(e)
-            }
-
-            permissionState = controller.getPermissionState(permission)
+        if (!isPermissionsControllerInitialized) {
+            throw IllegalStateException(
+                "BaseViewModel.controller is not initialized. Bind Moko PermissionsController before calling requestPermission."
+            )
         }
 
-        return permissionState == PermissionState.Granted
+        if (controller.isPermissionGranted(permission)) {
+            return true
+        }
+
+        try {
+            controller.providePermission(permission)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: DeniedAlwaysException) {
+            controller.openAppSettings()
+            return false
+        } catch (_: DeniedException) {
+            return false
+        } catch (_: RequestCanceledException) {
+            return false
+        } catch (e: Exception) {
+            PopupHandler.displayAlert(
+                title = "Permission Error",
+                message = e.message ?: "Failed to request permission $permission."
+            )
+            return false
+        }
+
+        return controller.getPermissionState(permission) == PermissionState.Granted
     }
 
     fun updateTab(index: Int) {
