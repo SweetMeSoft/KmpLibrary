@@ -7,6 +7,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import cafe.adriel.voyager.navigator.tab.Tab
 import cafe.adriel.voyager.navigator.tab.TabOptions
 import com.sweetmesoft.kmpbase.objects.IconAction
@@ -26,7 +28,10 @@ data class BaseTabOptions(
     val statusDarkIcons: Boolean,
     val navigationDarkIcons: Boolean,
     var navigationColor: Color,
-    val iconActions: List<IconAction> = listOf()
+    val iconActions: List<IconAction> = listOf(),
+    val roundedCorners: Boolean = false,
+    val cornerRadius: Dp = 32.dp,
+    val header: (@Composable () -> Unit)? = null
 )
 
 @Composable
@@ -42,7 +47,10 @@ fun defaultBaseTabOptions(
     statusDarkIcons: Boolean = !isSystemInDarkTheme(),
     navigationDarkIcons: Boolean = !isSystemInDarkTheme(),
     navigationColor: Color = Color.Transparent,
-    iconActions: List<IconAction> = listOf()
+    iconActions: List<IconAction> = listOf(),
+    roundedCorners: Boolean = false,
+    cornerRadius: Dp = 32.dp,
+    header: (@Composable () -> Unit)? = null
 ): BaseTabOptions {
     return BaseTabOptions(
         title = title,
@@ -56,7 +64,10 @@ fun defaultBaseTabOptions(
         statusDarkIcons = statusDarkIcons,
         navigationDarkIcons = navigationDarkIcons,
         navigationColor = navigationColor,
-        iconActions = iconActions
+        iconActions = iconActions,
+        roundedCorners = roundedCorners,
+        cornerRadius = cornerRadius,
+        header = header
     )
 }
 

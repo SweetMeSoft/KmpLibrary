@@ -26,7 +26,7 @@ SweetMeSoft KMP Library is a multi-module Kotlin Multiplatform SDK engineered to
 
 ## Functionalities
 
-- Architectural Screen Containers: Provides standard page layouts, bottom tab bar scaffolds, hierarchical side navigation drawers, modal bottom sheet containers, custom top app bars, and pre-built splash and about views.
+- Architectural Screen Containers: Provides standard page layouts, bottom tab bar scaffolds, hierarchical side navigation drawers, modal bottom sheet containers, custom top app bars, optional clipped rounded top-corner surfaces with toolbar-colored header slots, and pre-built splash and about views.
 - ViewModel and State Coordination: Integrates AndroidX ViewModel lifecycles with Voyager navigation stacks, runtime permission controllers, and persistent key-value preferences.
 - Data Lists, Grids, and Selectors: Renders local and HTTP-backed lists, multi-column grids, grouped grids, searchable dropdown menus, profile photo pickers with camera and gallery cropping, settings rows, and a modal calculator popup.
 - Global Dialog and Loading Dispatcher: Centralizes alert dialogs, confirmation modals, single-choice list dialogs, text prompt inputs, determinate progress bars, and full-screen loading overlays.
@@ -103,7 +103,7 @@ The workspace compiles shared Kotlin source sets (`commonMain`) alongside platfo
 └── kmptestapp                 - Multiplatform showcase application exercising kmpbase, kmpcontrols, and kmpmaps
     └── src
         ├── androidMain        - Android FragmentActivity bootstrap, manifest declarations, and launcher icons
-        ├── commonMain         - Shared App entry point, 12 feature showcase screens, ViewModels, and navigation tabs
+        ├── commonMain         - Shared App entry point, 13 feature showcase modules, ViewModels, and navigation tabs
         └── iosMain            - iOS ComposeUIViewController entry point
 ```
 

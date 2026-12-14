@@ -19,11 +19,12 @@ class FavoritesTab : BaseTab {
             icon = rememberVectorPainter(image = TablerIcons.Outlined.Star),
             toolbarColor = MaterialTheme.colorScheme.primary,
             onToolbarColor = MaterialTheme.colorScheme.onPrimary,
-            statusDarkIcons = isSystemInDarkTheme()
+            statusDarkIcons = isSystemInDarkTheme(),
+            roundedCorners = true
         )
 
     @Composable
     override fun Content() {
-        DefaultPlaceHolder("Favorites Tab Content")
+        DefaultPlaceHolder("Favorites Tab (Rounded Corners)")
     }
 }

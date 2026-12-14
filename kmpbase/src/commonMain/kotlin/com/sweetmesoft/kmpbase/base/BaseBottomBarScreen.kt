@@ -148,7 +148,14 @@ private fun ScreenContent(
             }
         },
     ) {
-        Box(modifier = Modifier.padding(it).fillMaxSize()) {
+        BaseScreenContainer(
+            modifier = Modifier.padding(it),
+            toolbarColor = tab.baseOptions.toolbarColor,
+            onToolbarColor = tab.baseOptions.onToolbarColor,
+            roundedCorners = tab.baseOptions.roundedCorners,
+            cornerRadius = tab.baseOptions.cornerRadius,
+            header = tab.baseOptions.header
+        ) {
             CurrentTab()
         }
 

@@ -40,10 +40,10 @@ Use the links below to access the step-by-step guides on how to install, set up,
 Provides the foundational architecture, standard page frames, alerts, list adapters, and native platform helpers.
 
 *   **Base Layout Frames**:
-    *   `BaseScreen`: Primary page wrapper with built-in toolbar, loading states, dialog hooks, and FAB binds.
-    *   `BaseBottomBarScreen`: Screen scaffolding managing tab navigation bars.
-    *   `BaseDrawerScreen`: Screen scaffolding managing collapsible side navigation drawers.
-    *   `BaseBottomSheetScreen`: Wrapper layout displaying screen views inside overlay bottom sheets.
+    *   `BaseScreen`: Primary page wrapper with built-in toolbar, loading states, dialog hooks, FAB binds, and optional `roundedCorners` (`Boolean`), `cornerRadius` (`Dp = 32.dp`), and toolbar-colored `header` (`(@Composable () -> Unit)?`) slot.
+    *   `BaseBottomBarScreen`: Screen scaffolding managing tab navigation bars, supporting per-tab `roundedCorners`, `cornerRadius`, and `header` via `defaultBaseTabOptions`.
+    *   `BaseDrawerScreen`: Screen scaffolding managing collapsible side navigation drawers, supporting per-tab `roundedCorners`, `cornerRadius`, and `header` via `defaultBaseTabOptions`.
+    *   `BaseBottomSheetScreen`: Wrapper layout displaying screen views inside overlay bottom sheets with optional `roundedCorners`, `cornerRadius`, and `header`.
 *   **Global Alerts (`PopupHandler`)**: Programmatic controller to trigger alerts, verification dialogs, progress bars, and screen loading blocks from view models.
 *   **Automatic Lists & Grids**:
     *   `LocalList` / `LocalGridList`: Local collection rendering container with title and quick-add actions.

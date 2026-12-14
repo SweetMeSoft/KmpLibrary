@@ -66,6 +66,7 @@ This module promotes a consistent architecture using a suite of `BaseScreen` com
 `BaseScreen` provides a standardized screen structure with built-in support for:
 - Navigation integration (Voyager)
 - Top app bar customization
+- Optional rounded top corners (`roundedCorners`, `cornerRadius`) and toolbar-colored `header` slot
 - Global loading state handling
 - Global alert dialogs (Info, Confirm, Prompt, Progress)
 - Floating Action Button (FAB) support
@@ -76,9 +77,19 @@ fun HomeScreen() {
     BaseScreen(
         title = "Home",
         showTop = true,
+        toolbarColor = MaterialTheme.colorScheme.primary,
+        onToolbarColor = MaterialTheme.colorScheme.onPrimary,
+        roundedCorners = true,
+        cornerRadius = 32.dp,
+        header = {
+            Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
+                Text("Header Title", fontWeight = FontWeight.Bold)
+                Text("Subtitle inside the toolbar color area")
+            }
+        },
         fabAction = { /* Handle FAB click */ }
     ) { paddingValues ->
-        // Screen content
+        // Screen content clipped inside the rounded background surface
         Column(modifier = Modifier.padding(paddingValues)) {
             Text("Welcome to the Home Screen")
         }
@@ -86,13 +97,15 @@ fun HomeScreen() {
 }
 ```
 
+> `roundedCorners` (default `false`), `cornerRadius` (default `32.dp`), and `header` (default `null`) are also supported on `BaseBottomSheetScreen` and via `defaultBaseTabOptions(...)` for `BaseBottomBarScreen` and `BaseDrawerScreen`. Content inside `header` automatically inherits `onToolbarColor` as `LocalContentColor`.
+
 ### Advanced Screen Types
 
 In addition to `BaseScreen`, the module offers specialized screen layouts:
 
 #### BaseBottomBarScreen
 
-Manages a screen with a bottom navigation bar. It requires a list of `BaseTab` items.
+Manages a screen with a bottom navigation bar. It requires a list of `BaseTab` items. Each tab can independently configure `toolbarColor`, `onToolbarColor`, `roundedCorners`, `cornerRadius`, and `header` through `defaultBaseTabOptions`.
 
 ```kotlin
 @Composable
@@ -101,7 +114,16 @@ fun MainScreen() {
         override val baseOptions = defaultBaseTabOptions(
             title = "Home",
             icon = rememberVectorPainter(Icons.Default.Home),
-            showTop = true
+            showTop = true,
+            toolbarColor = MaterialTheme.colorScheme.primary,
+            onToolbarColor = MaterialTheme.colorScheme.onPrimary,
+            roundedCorners = true,
+            header = {
+                Text(
+                    text = "Welcome back",
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
+                )
+            }
         )
         
         @Composable
@@ -148,12 +170,21 @@ fun MainScreen() {
 
 #### BaseBottomSheetScreen
 
-A wrapper for screens displayed within a bottom sheet. It includes a standard top bar with a close button.
+A wrapper for screens displayed within a bottom sheet. It includes a standard top bar with a close button, and supports `roundedCorners`, `cornerRadius`, and `header`.
 
 ```kotlin
 BaseBottomSheetScreen(
     title = "Details",
-    showTop = true
+    showTop = true,
+    toolbarColor = MaterialTheme.colorScheme.primary,
+    roundedCorners = true,
+    cornerRadius = 32.dp,
+    header = {
+        Text(
+            text = "Summary",
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
+        )
+    }
 ) {
     // Bottom sheet content
 }

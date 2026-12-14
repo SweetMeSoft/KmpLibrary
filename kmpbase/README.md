@@ -25,7 +25,7 @@
 
 ## Functionalities
 
-- Base Screen Scaffolds and Navigation Tabs: Supplies `BaseScreen`, `BaseBottomBarScreen`, `BaseDrawerScreen` (including expandable `BaseTab.subTabs` hierarchies), `BaseBottomSheetScreen`, and `CustomToolbar` with integrated dialog hosts, loading blockers, and toolbar action menus.
+- Base Screen Scaffolds and Navigation Tabs: Supplies `BaseScreen`, `BaseBottomBarScreen`, `BaseDrawerScreen` (including expandable `BaseTab.subTabs` hierarchies), `BaseBottomSheetScreen`, and `CustomToolbar` with integrated dialog hosts, loading blockers, toolbar action menus, and optional clipped rounded top-corner containers (`roundedCorners`, `cornerRadius`) with toolbar-colored `header` slots (also configurable per tab via `BaseTabOptions`).
 - Lifecycle-Aware BaseViewModel: Extends AndroidX `ViewModel` to coordinate Voyager `Navigator` and `BottomSheetNavigator` routing, Moko runtime permission requests, tab and drawer switching, and persistent key-value preferences via `MultiplatformSettings`.
 - Pre-Built Application Views: Provides ready-to-mount `SplashContent` and `AboutContent` composables with version metadata and native app store redirection.
 - Centralized Popup and Loading Dispatcher: Exposes `PopupHandler` to display alert modals, confirmation prompts, selectable list dialogs, text input prompts, determinate progress bars, and full-screen loading spinners from ViewModels or network calls.
@@ -103,7 +103,7 @@ kmpbase
 - Model-View-ViewModel (MVVM): Separates screen business logic and permission/navigation orchestration in `BaseViewModel` from stateless or state-hoisted Compose layouts.
 - Expect / Actual Bridge Pattern: Binds common platform interfaces (`BiometricUtils`, `FileUtils`, `ImageUtils`, `NetworkUtils`, `NumberUtils`, `PlatformUtils`, `Utils`, `Visual`) to native Android SDK and Apple framework implementations.
 - Singleton Overlay Coordinator: Uses `PopupHandler` backed by Compose `mutableStateOf` properties so background tasks and ViewModels can present alerts, prompts, progress indicators, and loading blockers consistently across all base screen wrappers.
-- Template Composable Pattern: Encapsulates recurring page chrome, navigation bars, drawers, modal sheets, and alert overlays inside `BaseScreen` variants.
+- Template Composable Pattern: Encapsulates recurring page chrome, navigation bars, drawers, modal sheets, optional toolbar-colored header areas with rounded clipped surfaces (`BaseScreenContainer`), and alert overlays inside `BaseScreen` variants.
 - Generic Adapter / Serializer Pattern: Standardizes HTTP response envelopes through `GenericResponse<T>` / `ErrorResponse` and normalizes multiplatform JSON persistence through custom `KSerializer` objects.
 
 ## Configurations

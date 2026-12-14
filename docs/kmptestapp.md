@@ -43,19 +43,48 @@ kmptestapp/
 │   ├── commonMain/
 │   │   └── kotlin/
 │   │       └── com/sweetmesoft/kmptestapp/
-│   │           ├── App.kt                    # Main entry point
-│   │           ├── PhotoProfileRequest.kt    # Data model
+│   │           ├── App.kt                          # Main entry point
+│   │           ├── components/
+│   │           │   └── DefaultPlaceHolder.kt       # Shared tab placeholder
 │   │           ├── screens/
 │   │           │   ├── about/
-│   │           │   │   └── AboutScreen.kt    # About screen
+│   │           │   │   └── AboutScreen.kt          # About screen
+│   │           │   ├── bottombar/
+│   │           │   │   └── BottomBarScreen.kt      # BaseBottomBarScreen demo
+│   │           │   ├── colors/
+│   │           │   │   ├── ColorsScreen.kt         # Material 3 color palette
+│   │           │   │   └── ColorsViewModel.kt
+│   │           │   ├── controls/
+│   │           │   │   ├── ControlsScreen.kt       # Input controls & biometrics
+│   │           │   │   └── ControlsViewModel.kt
+│   │           │   ├── dialogs/
+│   │           │   │   ├── DialogsScreen.kt        # PopupHandler alerts & progress
+│   │           │   │   └── DialogsViewModel.kt
+│   │           │   ├── drawer/
+│   │           │   │   └── DrawerScreen.kt         # BaseDrawerScreen demo
+│   │           │   ├── layouts/
+│   │           │   │   └── LayoutsScreen.kt        # Rounded corners & header showcase
 │   │           │   ├── main/
-│   │           │   │   ├── MainScreen.kt     # Main screen
-│   │           │   │   └── MainViewModel.kt  # Main ViewModel
+│   │           │   │   ├── MainScreen.kt           # Main catalog grid
+│   │           │   │   └── MainViewModel.kt
+│   │           │   ├── map/
+│   │           │   │   ├── MapScreen.kt            # Native maps & overlays
+│   │           │   │   └── MapViewModel.kt
+│   │           │   ├── material/
+│   │           │   │   ├── MaterialScreen.kt       # Material 3 widgets
+│   │           │   │   └── MaterialViewModel.kt
+│   │           │   ├── network/
+│   │           │   │   ├── NetworkScreen.kt        # REST HTTP console
+│   │           │   │   └── NetworkViewModel.kt
+│   │           │   ├── pickers/
+│   │           │   │   ├── PickersScreen.kt        # Date/time/photo/calculator pickers
+│   │           │   │   └── PickersViewModel.kt
 │   │           │   └── splash/
-│   │           │       └── SplashScreen.kt   # Splash screen
-│   │           └── theme/
-│   │               ├── Color.kt              # Theme colors
-│   │               └── Theme.kt              # Theme configuration
+│   │           │       └── SplashScreen.kt         # Splash screen
+│   │           └── tabs/
+│   │               ├── HomeTab.kt                  # Standard tab layout
+│   │               ├── FavoritesTab.kt             # Rounded corners tab layout
+│   │               └── SettingsTab.kt              # Rounded corners + header tab layout
 │   └── iosMain/
 │       └── kotlin/
 │           └── com/sweetmesoft/kmptestapp/
@@ -317,6 +346,42 @@ data class MainUiState(
 - Asynchronous operations with coroutines
 - Network utilities integration
 - Centralized error handling
+
+### LayoutsScreen.kt - Rounded Corners & Header Showcase
+
+Demonstrates `BaseScreen`'s `roundedCorners`, `cornerRadius`, and `header` parameters with live toggles and three standalone screens (`StandardLayoutExampleScreen`, `RoundedLayoutExampleScreen`, and `RoundedWithHeaderExampleScreen`). The same modes are also demonstrated across `HomeTab` (standard), `FavoritesTab` (rounded corners), and `SettingsTab` (rounded corners + header) inside both `BottomBarScreen` and `DrawerScreen`.
+
+```kotlin
+BaseScreen(
+    title = "Service Points",
+    showTop = true,
+    toolbarColor = MaterialTheme.colorScheme.primary,
+    onToolbarColor = MaterialTheme.colorScheme.onPrimary,
+    statusDarkIcons = false,
+    roundedCorners = true,
+    header = {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = 16.dp, end = 16.dp, bottom = 16.dp)
+        ) {
+            Text(
+                text = "SODEM",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold
+            )
+            Text(
+                text = "Active service locations",
+                style = MaterialTheme.typography.bodySmall
+            )
+        }
+    }
+) {
+    LazyColumn(modifier = Modifier.fillMaxSize()) {
+        // Content scrolls cleanly inside the clipped rounded surface
+    }
+}
+```
 
 ### AboutScreen.kt - App Information
 
