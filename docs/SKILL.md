@@ -1,5 +1,5 @@
 ---
-name: kmp-library
+name: sweetmesoft-kmp-library
 description: Guidelines and reference documentation for the SweetMeSoft KMP Library (KMPBase, KMPControls, and KMPMaps) in the Kotlin Multiplatform mobile application.
 ---
 
