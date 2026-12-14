@@ -1,0 +1,3 @@
+[submodule ".sweetmesoft-rules"]
+	path = .sweetmesoft-rules
+	url = https://github.com/SweetMeSoft/EngineeringRules.git
